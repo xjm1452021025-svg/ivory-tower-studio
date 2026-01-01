@@ -1,0 +1,363 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="description" content="IVORY TOWER · STUDIO — A private sensory space for tea, wine, scent and objects. By appointment only." />
+  <title>IVORY TOWER · STUDIO</title>
+  <style>
+    :root{
+      --bg:#0b0c0f;
+      --panel:#10131a;
+      --text:#e9edf6;
+      --muted:#a9b2c7;
+      --line:rgba(233,237,246,.12);
+      --accent:#d8dde9;
+      --shadow: 0 18px 60px rgba(0,0,0,.55);
+      --radius: 20px;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+      background:
+        radial-gradient(1200px 700px at 20% 0%, rgba(216,221,233,.10), transparent 60%),
+        radial-gradient(900px 600px at 90% 20%, rgba(216,221,233,.08), transparent 65%),
+        linear-gradient(180deg, #07080a 0%, var(--bg) 40%, #07080a 100%);
+      color:var(--text);
+      letter-spacing:.2px;
+    }
+    a{color:inherit; text-decoration:none}
+    .wrap{max-width:1060px; margin:0 auto; padding:28px 18px 80px}
+
+    /* Top bar */
+    .top{
+      position:sticky; top:0;
+      backdrop-filter: blur(14px);
+      background: rgba(11,12,15,.55);
+      border-bottom:1px solid var(--line);
+      z-index:20;
+    }
+    .top .inner{max-width:1060px; margin:0 auto; padding:14px 18px; display:flex; align-items:center; justify-content:space-between; gap:14px}
+    .brand{
+      display:flex; flex-direction:column; line-height:1.05;
+    }
+    .brand b{
+      font-family: ui-serif, Georgia, "Times New Roman", Times, serif;
+      letter-spacing: .9px;
+      font-weight: 650;
+      font-size: 16px;
+    }
+    .brand span{color:var(--muted); font-size:12px; margin-top:4px}
+    .nav{display:flex; gap:14px; align-items:center; flex-wrap:wrap}
+    .nav a{color:var(--muted); font-size:13px}
+    .nav a:hover{color:var(--text)}
+
+    /* Hero */
+    .hero{padding:64px 0 34px}
+    .hero-grid{
+      display:grid;
+      grid-template-columns: 1.15fr .85fr;
+      gap:20px;
+      align-items:stretch;
+    }
+    @media (max-width:900px){
+      .hero-grid{grid-template-columns:1fr;}
+    }
+
+    .card{
+      border:1px solid var(--line);
+      background: rgba(16,19,26,.56);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+    .card.pad{padding:26px}
+
+    .kicker{color:var(--muted); font-size:12px; letter-spacing:1.5px; text-transform:uppercase}
+    h1{
+      margin:12px 0 0;
+      font-family: ui-serif, Georgia, "Times New Roman", Times, serif;
+      font-weight:650;
+      font-size:44px;
+      letter-spacing:.6px;
+    }
+    @media (max-width:520px){h1{font-size:36px}}
+
+    .hero p{
+      margin:14px 0 0;
+      color: var(--muted);
+      font-size:15.5px;
+      line-height:1.7;
+      max-width: 62ch;
+    }
+
+    .manifesto{
+      margin-top:18px;
+      padding-top:18px;
+      border-top:1px solid var(--line);
+    }
+    .manifesto .quote{
+      font-family: ui-serif, Georgia, serif;
+      font-size: 20px;
+      line-height: 1.55;
+      letter-spacing: .35px;
+      color: var(--accent);
+      margin: 0;
+    }
+    .manifesto .sub{
+      margin-top:10px;
+      color: var(--muted);
+      font-size: 13.5px;
+      line-height: 1.75;
+    }
+
+    .cta-row{display:flex; gap:12px; flex-wrap:wrap; margin-top:18px}
+    .btn{
+      display:inline-flex; align-items:center; justify-content:center;
+      gap:10px;
+      border-radius: 999px;
+      padding: 10px 14px;
+      font-size: 13px;
+      border: 1px solid var(--line);
+      background: rgba(233,237,246,.06);
+      color: var(--text);
+    }
+    .btn:hover{background: rgba(233,237,246,.10)}
+    .btn.primary{background: rgba(233,237,246,.12)}
+
+    /* Side panel */
+    .side{
+      display:flex; flex-direction:column; justify-content:space-between;
+      overflow:hidden;
+      position:relative;
+    }
+    .side .pad{padding:22px}
+    .pill{
+      display:inline-flex; gap:8px; align-items:center;
+      border:1px solid var(--line);
+      border-radius:999px;
+      padding: 7px 10px;
+      color: var(--muted);
+      font-size: 12px;
+      width:fit-content;
+      background: rgba(0,0,0,.18);
+    }
+    .list{margin:14px 0 0; padding:0; list-style:none}
+    .list li{padding:10px 0; border-bottom:1px solid var(--line); color:var(--muted); font-size:13.5px; display:flex; justify-content:space-between; gap:10px}
+    .list li:last-child{border-bottom:none}
+    .tag{color:var(--text)}
+
+    .side::after{
+      content:"";
+      position:absolute; inset:-60px -80px auto auto;
+      width: 260px; height: 260px;
+      background: radial-gradient(circle at 30% 30%, rgba(216,221,233,.18), transparent 62%);
+      transform: rotate(12deg);
+      pointer-events:none;
+    }
+
+    /* Sections */
+    .section{padding:34px 0 0}
+    .section h2{
+      margin:0 0 10px;
+      font-family: ui-serif, Georgia, serif;
+      font-weight:650;
+      letter-spacing:.5px;
+      font-size:22px;
+    }
+    .section p{margin:0; color:var(--muted); line-height:1.75; font-size:14.5px}
+
+    .grid{
+      display:grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap:14px;
+      margin-top:14px;
+    }
+    @media (max-width:960px){.grid{grid-template-columns:1fr 1fr}}
+    @media (max-width:640px){.grid{grid-template-columns:1fr}}
+
+    .mini{
+      padding:18px;
+      border-radius: var(--radius);
+      border:1px solid var(--line);
+      background: rgba(16,19,26,.40);
+    }
+    .mini b{display:block; font-weight:650; margin-bottom:8px}
+    .mini span{display:block; color:var(--muted); line-height:1.7; font-size:13.5px}
+
+    .divider{margin:34px 0 0; border-top:1px solid var(--line)}
+
+    /* Gallery placeholders */
+    .gallery{
+      display:grid;
+      grid-template-columns: 1.3fr .7fr;
+      gap:14px;
+      margin-top:14px;
+    }
+    @media (max-width:900px){.gallery{grid-template-columns:1fr}}
+    .ph{
+      border-radius: var(--radius);
+      border:1px solid var(--line);
+      background:
+        linear-gradient(135deg, rgba(233,237,246,.08), rgba(233,237,246,.02)),
+        radial-gradient(800px 300px at 30% 20%, rgba(216,221,233,.14), transparent 60%),
+        rgba(16,19,26,.35);
+      min-height: 260px;
+      position:relative;
+      overflow:hidden;
+    }
+    .ph small{
+      position:absolute; left:16px; bottom:14px;
+      color: rgba(233,237,246,.65);
+      font-size: 12px;
+      letter-spacing: .8px;
+    }
+
+    /* Footer */
+    footer{margin-top:40px; color:var(--muted); font-size:12.5px; line-height:1.7}
+    .footrow{display:flex; gap:14px; flex-wrap:wrap; align-items:center; justify-content:space-between; border-top:1px solid var(--line); padding-top:16px}
+    .footlinks{display:flex; gap:12px; flex-wrap:wrap}
+    .footlinks a{color:var(--muted)}
+    .footlinks a:hover{color:var(--text)}
+
+    /* Reduced motion */
+    @media (prefers-reduced-motion: reduce){
+      *{scroll-behavior:auto}
+    }
+  </style>
+</head>
+<body>
+  <header class="top">
+    <div class="inner">
+      <div class="brand">
+        <b>IVORY TOWER · STUDIO</b>
+        <span>Private sensory space · by appointment only</span>
+      </div>
+      <nav class="nav" aria-label="Primary">
+        <a href="#about">About</a>
+        <a href="#sessions">Sessions</a>
+        <a href="#notes">Notes</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <div class="hero-grid">
+        <div class="card pad">
+          <div class="kicker">A quiet place for the senses</div>
+          <h1>Not a café.<br/>Not a shop.</h1>
+          <p>
+            Just a private table, and time set aside — for tea, wine, scent and objects.
+            Minimal, slow, and carefully kept.
+          </p>
+
+          <div class="manifesto">
+            <p class="quote">“Some objects deserve to be used. Some tastes are meant for a single cup.”</p>
+            <div class="sub">
+              Sessions are intentionally small and unhurried. If you’re looking for a slower rhythm, seeing this page is enough.
+            </div>
+          </div>
+
+          <div class="cta-row">
+            <a class="btn primary" href="#contact">Request an appointment</a>
+            <a class="btn" href="#notes">Read the notes</a>
+            <a class="btn" href="#sessions">How sessions work</a>
+          </div>
+        </div>
+
+        <aside class="card side">
+          <div class="pad">
+            <div class="pill">By invitation / appointment</div>
+            <ul class="list" aria-label="At a glance">
+              <li><span>Format</span><span class="tag">1–2 guests</span></li>
+              <li><span>Duration</span><span class="tag">90–180 min</span></li>
+              <li><span>Focus</span><span class="tag">Tea · Wine · Scent · Objects</span></li>
+              <li><span>Frequency</span><span class="tag">Low / intentional</span></li>
+            </ul>
+          </div>
+          <div class="pad" style="border-top:1px solid var(--line);">
+            <div style="color:var(--muted); font-size:12.5px; line-height:1.8;">
+              <b style="color:var(--text); font-weight:650;">A note on privacy</b><br/>
+              No public address on this page. Details are shared privately after confirmation.
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <section id="about" class="section">
+      <h2>About</h2>
+      <p>
+        IVORY TOWER · STUDIO is a private, home-based studio in Sydney. It is built around a single idea: that taste, scent,
+        and objects are not for display — they are for use, and for slowing time.
+      </p>
+    </section>
+
+    <section id="sessions" class="section">
+      <h2>Sessions</h2>
+      <p>
+        Sessions are designed as a quiet sequence rather than a menu. Everything is kept small, calm, and unhurried.
+      </p>
+      <div class="grid">
+        <div class="mini">
+          <b>Private Table</b>
+          <span>1–2 guests. A guided flow of tea, scent, and a single glass if appropriate.</span>
+        </div>
+        <div class="mini">
+          <b>Return Visits</b>
+          <span>For familiar guests. Seasonal variations, deeper objects, less explanation.</span>
+        </div>
+        <div class="mini">
+          <b>Quiet Sourcing</b>
+          <span>Only by request. No catalogues, no lists — just judgement and fit.</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="notes" class="section">
+      <h2>Notes</h2>
+      <p>
+        Short records — not guides, not recommendations. A few lines at a time.
+      </p>
+      <div class="gallery">
+        <div class="ph"><small>Replace with one “time” photo (used table / light / traces)</small></div>
+        <div class="ph" style="min-height:260px"><small>Replace with a second detail photo (cup / glass / hand)</small></div>
+      </div>
+    </section>
+
+    <section id="contact" class="section">
+      <h2>Contact</h2>
+      <p>
+        Appointments are requested privately. Share your preferred day/time window, the number of guests, and what you’re seeking.
+      </p>
+      <div class="cta-row" style="margin-top:14px">
+        <!-- Replace the placeholders below -->
+        <a class="btn primary" href="mailto:hello@ivorytower.studio?subject=Appointment%20Request%20—%20IVORY%20TOWER%20STUDIO">Email</a>
+        <a class="btn" href="https://instagram.com/" target="_blank" rel="noreferrer">Instagram</a>
+        <a class="btn" href="#" onclick="navigator.clipboard.writeText('hello@ivorytower.studio'); this.textContent='Email copied'; return false;">Copy email</a>
+      </div>
+    </section>
+
+    <footer>
+      <div class="footrow">
+        <div>© <span id="y"></span> IVORY TOWER · STUDIO</div>
+        <div class="footlinks">
+          <a href="#about">About</a>
+          <a href="#sessions">Sessions</a>
+          <a href="#notes">Notes</a>
+          <a href="#contact">Contact</a>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    document.getElementById('y').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
